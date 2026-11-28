@@ -1,0 +1,477 @@
+/* =====================================================
+   ESTILOS · Portfolio Sofía Gómez
+   -----------------------------------------------------
+   Índice:
+   1. VARIABLES (colores, fuentes, tamaños)  <-- empieza por aquí
+   2. Base
+   3. Componentes generales
+   4. Secciones
+   5. Visor de imágenes
+   6. Animaciones
+   7. Adaptación a móvil
+   ===================================================== */
+
+
+/* =====================================================
+   1. VARIABLES
+   Cambia aquí los colores y toda la web se actualiza.
+   ===================================================== */
+:root {
+  /* --- COLORES --- */
+  --color-fondo:        #faf7f2;   /* fondo principal */
+  --color-fondo-alterno:#f1ebe2;   /* fondo de secciones alternas */
+  --color-texto:        #2b2622;   /* texto principal */
+  --color-texto-suave:  #6e655d;   /* texto secundario */
+  --color-acento:       #b07a5a;   /* color destacado (botones, enlaces) */
+  --color-acento-oscuro:#8f5f43;   /* acento al pasar el ratón */
+  --color-linea:        #e2d9cc;   /* bordes y separadores */
+  --color-placeholder:  #d9cfc1;   /* color que se ve si falta una imagen */
+  --color-sobre-acento: #ffffff;   /* texto sobre fondos de acento */
+
+  /* --- IMAGEN DE LA PORTADA ---
+     Pon tu foto en la carpeta img con este nombre, o cambia la ruta. */
+  --imagen-portada: url("img/portada.jpg");
+
+  /* --- TIPOGRAFÍAS --- */
+  --fuente-titulo: "Cormorant Garamond", Georgia, serif;
+  --fuente-texto:  "Inter", Arial, sans-serif;
+
+  /* --- TAMAÑOS Y ESPACIOS --- */
+  --ancho-maximo:   1140px;   /* ancho máximo del contenido */
+  --espacio-seccion:6rem;     /* espacio arriba y abajo de cada sección */
+  --radio:          4px;      /* esquinas redondeadas (0 = cuadradas) */
+  --altura-cabecera:72px;
+}
+
+
+/* =====================================================
+   2. BASE
+   ===================================================== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; scroll-padding-top: var(--altura-cabecera); }
+
+body {
+  font-family: var(--fuente-texto);
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--color-texto);
+  background: var(--color-fondo);
+}
+
+img { display: block; max-width: 100%; }
+a   { color: inherit; text-decoration: none; }
+ul  { list-style: none; }
+
+h1, h2, h3 {
+  font-family: var(--fuente-titulo);
+  font-weight: 500;
+  line-height: 1.15;
+}
+h1 { font-size: clamp(2.6rem, 6vw, 4.5rem); }
+h2 { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 1.2rem; }
+h3 { font-size: 1.5rem; }
+
+p + p { margin-top: 1rem; }
+
+.contenedor {
+  width: 100%;
+  max-width: var(--ancho-maximo);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+
+/* =====================================================
+   3. COMPONENTES GENERALES
+   ===================================================== */
+
+/* Texto pequeño sobre los títulos */
+.etiqueta {
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-acento);
+  margin-bottom: 0.8rem;
+}
+
+/* Botón */
+.boton {
+  display: inline-block;
+  padding: 0.9rem 2rem;
+  background: var(--color-acento);
+  color: var(--color-sobre-acento);
+  font-family: var(--fuente-texto);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border: none;
+  border-radius: var(--radio);
+  cursor: pointer;
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+.boton:hover { background: var(--color-acento-oscuro); transform: translateY(-2px); }
+
+/* Marco de imagen: si la imagen no existe, se ve el color de fondo */
+.marco-imagen {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-placeholder);
+  border-radius: var(--radio);
+}
+.marco-imagen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* La clase "sin-imagen" la pone el JavaScript cuando falta el archivo */
+.marco-imagen.sin-imagen img { display: none; }
+.marco-imagen.sin-imagen::after {
+  content: "Añade tu imagen";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-texto-suave);
+}
+
+
+/* =====================================================
+   4. SECCIONES
+   ===================================================== */
+
+/* ---------- Cabecera ---------- */
+.cabecera {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  height: var(--altura-cabecera);
+  z-index: 100;
+  background: transparent;
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+.cabecera--solida {
+  background: var(--color-fondo);
+  box-shadow: 0 1px 0 var(--color-linea);
+}
+.cabecera__interior {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.logo {
+  font-family: var(--fuente-titulo);
+  font-size: 1.7rem;
+  font-weight: 600;
+  color: var(--color-sobre-acento);
+  transition: color 0.3s ease;
+}
+.cabecera--solida .logo { color: var(--color-texto); }
+
+.menu { display: flex; gap: 2.2rem; }
+.menu a {
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-sobre-acento);
+  position: relative;
+  transition: color 0.3s ease;
+}
+.cabecera--solida .menu a { color: var(--color-texto); }
+.menu a::after {
+  content: "";
+  position: absolute;
+  left: 0; bottom: -4px;
+  width: 0; height: 1px;
+  background: currentColor;
+  transition: width 0.25s ease;
+}
+.menu a:hover::after { width: 100%; }
+
+/* Botón hamburguesa (solo móvil) */
+.menu-boton {
+  display: none;
+  width: 32px; height: 24px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  position: relative;
+}
+.menu-boton span {
+  position: absolute;
+  left: 0;
+  width: 100%; height: 2px;
+  background: var(--color-sobre-acento);
+  transition: transform 0.3s ease, opacity 0.3s ease, background 0.3s ease;
+}
+.cabecera--solida .menu-boton span { background: var(--color-texto); }
+.menu-boton span:nth-child(1) { top: 2px; }
+.menu-boton span:nth-child(2) { top: 11px; }
+.menu-boton span:nth-child(3) { top: 20px; }
+.menu-boton.abierto span:nth-child(1) { transform: translateY(9px) rotate(45deg); }
+.menu-boton.abierto span:nth-child(2) { opacity: 0; }
+.menu-boton.abierto span:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
+
+/* ---------- Portada ---------- */
+.portada {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  color: var(--color-sobre-acento);
+  background:
+    linear-gradient(rgba(30, 24, 20, 0.45), rgba(30, 24, 20, 0.45)),
+    var(--imagen-portada) center / cover no-repeat,
+    #7a6a5b;   /* color si no hay imagen */
+}
+.portada__contenido { padding-top: var(--altura-cabecera); }
+.portada .etiqueta { color: var(--color-sobre-acento); opacity: 0.85; }
+.portada h1 { margin-bottom: 1.4rem; }
+.portada__texto {
+  max-width: 520px;
+  margin-bottom: 2.2rem;
+  font-size: 1.1rem;
+}
+
+/* ---------- Secciones genéricas ---------- */
+.seccion { padding: var(--espacio-seccion) 0; }
+.seccion--alterna { background: var(--color-fondo-alterno); }
+.seccion__titulo { text-align: center; margin-bottom: 2.5rem; }
+
+/* ---------- Sobre mí ---------- */
+.sobre-mi {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 4rem;
+  align-items: center;
+}
+.sobre-mi__foto { aspect-ratio: 4 / 5; }
+.datos { margin-top: 1.5rem; }
+.datos li {
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--color-linea);
+}
+.datos a { color: var(--color-acento); }
+.datos a:hover { text-decoration: underline; }
+
+/* ---------- Proyectos ---------- */
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-bottom: 2.5rem;
+}
+.filtro {
+  padding: 0.5rem 1.3rem;
+  background: transparent;
+  border: 1px solid var(--color-linea);
+  border-radius: 999px;
+  font-family: var(--fuente-texto);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-texto);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+.filtro:hover,
+.filtro.activo {
+  background: var(--color-acento);
+  border-color: var(--color-acento);
+  color: var(--color-sobre-acento);
+}
+
+.proyectos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);   /* cambia el 3 por 2 o 4 para más/menos columnas */
+  gap: 1.8rem;
+}
+.proyecto { cursor: pointer; transition: opacity 0.35s ease, transform 0.35s ease; }
+.proyecto.oculto { display: none; }
+.proyecto .marco-imagen { aspect-ratio: 4 / 5; }
+.proyecto img { transition: transform 0.6s ease; }
+.proyecto:hover img { transform: scale(1.05); }
+.proyecto figcaption { padding-top: 0.9rem; }
+.proyecto figcaption p {
+  font-size: 0.85rem;
+  color: var(--color-texto-suave);
+}
+
+/* ---------- Servicios ---------- */
+.servicios {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+.servicio {
+  padding: 2rem;
+  border: 1px solid var(--color-linea);
+  border-radius: var(--radio);
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+.servicio:hover { border-color: var(--color-acento); transform: translateY(-4px); }
+.servicio__numero {
+  display: block;
+  margin-bottom: 1rem;
+  font-family: var(--fuente-titulo);
+  font-size: 2rem;
+  color: var(--color-acento);
+}
+.servicio h3 { margin-bottom: 0.6rem; }
+.servicio p { color: var(--color-texto-suave); }
+
+/* ---------- Contacto ---------- */
+.contacto {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+.formulario label {
+  display: block;
+  margin: 1.1rem 0 0.35rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.formulario input,
+.formulario textarea {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  font-family: var(--fuente-texto);
+  font-size: 1rem;
+  color: var(--color-texto);
+  background: var(--color-fondo);
+  border: 1px solid var(--color-linea);
+  border-radius: var(--radio);
+  transition: border-color 0.25s ease;
+}
+.formulario input:focus,
+.formulario textarea:focus {
+  outline: none;
+  border-color: var(--color-acento);
+}
+.formulario .boton { margin-top: 1.5rem; }
+.formulario__aviso {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  color: var(--color-acento-oscuro);
+}
+
+/* ---------- Pie de página ---------- */
+.pie {
+  padding: 2rem 0;
+  font-size: 0.85rem;
+  color: var(--color-texto-suave);
+  border-top: 1px solid var(--color-linea);
+}
+.pie__interior {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.pie a:hover { color: var(--color-acento); }
+
+
+/* =====================================================
+   5. VISOR DE IMÁGENES
+   ===================================================== */
+.visor {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background: rgba(20, 16, 13, 0.92);
+}
+.visor.abierto { display: flex; animation: aparecer 0.3s ease; }
+.visor img {
+  max-width: 90vw;
+  max-height: 78vh;
+  object-fit: contain;
+  border-radius: var(--radio);
+}
+.visor__texto {
+  margin-top: 1rem;
+  color: #fff;
+  font-family: var(--fuente-titulo);
+  font-size: 1.4rem;
+}
+.visor__cerrar {
+  position: absolute;
+  top: 1rem; right: 1.5rem;
+  background: none;
+  border: none;
+  font-size: 2.8rem;
+  line-height: 1;
+  color: #fff;
+  cursor: pointer;
+}
+
+
+/* =====================================================
+   6. ANIMACIONES
+   ===================================================== */
+@keyframes aparecer {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Elementos que aparecen al hacer scroll (lo activa el JavaScript) */
+.revelar {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.revelar.visible { opacity: 1; transform: none; }
+
+
+/* =====================================================
+   7. ADAPTACIÓN A MÓVIL Y TABLET
+   ===================================================== */
+@media (max-width: 900px) {
+  :root { --espacio-seccion: 4rem; }
+
+  .sobre-mi,
+  .contacto { grid-template-columns: 1fr; gap: 2.5rem; }
+  .proyectos { grid-template-columns: repeat(2, 1fr); }
+  .servicios { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 720px) {
+  .menu-boton { display: block; }
+
+  .menu {
+    position: absolute;
+    top: var(--altura-cabecera);
+    left: 0;
+    width: 100%;
+    flex-direction: column;
+    gap: 0;
+    background: var(--color-fondo);
+    border-bottom: 1px solid var(--color-linea);
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease;
+  }
+  .menu.abierto { max-height: 320px; }
+  .menu a,
+  .cabecera--solida .menu a {
+    padding: 1rem 1.5rem;
+    color: var(--color-texto);
+  }
+}
+
+@media (max-width: 520px) {
+  .proyectos { grid-template-columns: 1fr; }
+}
